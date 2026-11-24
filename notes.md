@@ -14,3 +14,9 @@
 - **Diagnosis:** 'rpm -q nginx' showed the package was not installed
 - **Root cause:** install nginx failed before / could be not registered /no internet
 - **Fix:** I installed the nginx again
+
+### Problem: carol could run any sudo commend
+- **Symptom:** 'sudo systemctl stop nginx' worked for carol, but it should have been denied
+- **Diagonsis:** 'sudo -l -U carol' showed full access; found a broad rule in /etc/sudoers
+- **Root cause:** carol was added as a superuser in the main sudoers file, overriding the restricted rule
+- **Fix:** removed the broad rule with editing /etc/sudoers file with vi command
