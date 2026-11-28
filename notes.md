@@ -20,3 +20,9 @@
 - **Diagonsis:** 'sudo -l -U carol' showed full access; found a broad rule in /etc/sudoers
 - **Root cause:** carol was added as a superuser in the main sudoers file, overriding the restricted rule
 - **Fix:** removed the broad rule with editing /etc/sudoers file with vi command
+
+###Problem: "command not found" on a pipe chain
+- **Symptom:** 'bash: <word>: command not found'
+- **Diagnosis:** read the exact word in the error and compared it with the command I meant
+- **Root cause:** typo (missing space between a command and its option)
+- **Fix:** corrected the command and ran the chain one stage at a time
