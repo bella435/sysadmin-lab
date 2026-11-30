@@ -26,3 +26,9 @@
 - **Diagnosis:** read the exact word in the error and compared it with the command I meant
 - **Root cause:** typo (missing space between a command and its option)
 - **Fix:** corrected the command and ran the chain one stage at a time
+
+
+### Script: "create_users.sh"
+- Reads usernames from a file, skips blank lines, creates only missing users
+- Idempotent: second run changes nothing
+- Learned: $1 is the first argument, -z checks for empty, done < "$1" feeds the file to the loop

@@ -1,0 +1,21 @@
+#!/bin/bash
+
+if [ "$EUID" -ne 0 ]; then
+    echo "Run this script with sudo."
+    exit 1
+fi
+
+if [ ! -f "$1" ]; then
+    echo "Usage: sudo $0 users.txt"
+    exit 1
+fi
+
+while read -r name; do
+    [ -z "$name" ] && continue
+    if id "$name" &>/dev/null; then
+        echo "User $name already exists, skipping."
+    else
+        useradd -m -s /bin/bash "$name"
+        echo "Created user $name."
+    fi
+done < "$1"
