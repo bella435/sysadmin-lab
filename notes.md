@@ -37,4 +37,5 @@
 - Create a script and a systemd unit; used daemon-reload so systemd read the new file
 - start runs it now, enable runs it at boot
 - Restart=always: killed the process and sysstemd restart it with a new PID
+- systemctl stop is intentional, so it stays stopped
 
