@@ -32,3 +32,9 @@
 - Reads usernames from a file, skips blank lines, creates only missing users
 - Idempotent: second run changes nothing
 - Learned: $1 is the first argument, -z checks for empty, done < "$1" feeds the file to the loop
+
+### Service: hello.service
+- Create a script and a systemd unit; used daemon-reload so systemd read the new file
+- start runs it now, enable runs it at boot
+- Restart=always: killed the process and sysstemd restart it with a new PID
+
