@@ -45,3 +45,23 @@
 - Enable the .timer, not the .service
 - Shell features like >> need /bin/bash -c in ExecStart
 - Persistent=true runs a missed job when the machine comes back on
+
+
+## Week 2
+
+### Packages: dnf vs rpm
+- dnf downloads and resolves dependencies; rpm works on single files and the installed database
+- rpm -qf shows which package owns a file
+
+### Service: hello.service
+- daemon-reload makes systemd re-read unit files; start runs now, enable runs at boot
+- Restart=always restarted the process after I killed it
+
+### Scheduling: cron and timers
+- Cron uses 24-hour time: 30 2 * * * is 2:30 AM
+- Timers are two units (.service and .timer); enable the .timer
+- Persistent=true catches up on missed runs; timers log to the journal
+
+### Script: cleanup_logs.sh
+- find -mtime +7 matches files older than 7 days; preview before -delete
+- Cron needs the full path to the script
