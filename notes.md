@@ -39,3 +39,9 @@
 - Restart=always: killed the process and sysstemd restart it with a new PID
 - systemctl stop is intentional, so it stays stopped
 
+
+### Timer: hello-timer
+- Two units with the same name: .service (ExecStart, the job) and .timer (OnCalendar, the schedule)
+- Enable the .timer, not the .service
+- Shell features like >> need /bin/bash -c in ExecStart
+- Persistent=true runs a missed job when the machine comes back on
