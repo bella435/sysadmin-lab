@@ -65,3 +65,32 @@
 ### Script: cleanup_logs.sh
 - find -mtime +7 matches files older than 7 days; preview before -delete
 - Cron needs the full path to the script
+
+
+### Disk: added and mounted a second disk
+- fdisk to partition, mkfs.xfs to format, mount to attach
+- /etc/fstab uses the UUID because device names like sdb can change
+- mount -a tests fstab before rebooting, so a typo can't break boot
+
+### Disk: permanent mount verified
+- Rebooted and /mnt/data mounted automatically from the fstab UUID line
+- Unmounted folder looks empty; data stays safe on the disk and returns after mount
+
+
+### LVM: created and extended a volume
+- Layers: PV (disk) → VG (pool) → LV (slice) → filesystem → mount
+- lvextend grows the volume; xfs_growfs grows the XFS filesystem
+- XFS can grow but not shrink
+
+
+### Warning: tar: Removing leading '/' from member names
+- Not an error: tar strips the leading / for safety
+- Used relative paths and restored to a temp folder to verify
+
+## Week 3
+
+### Disks and storage
+- fdisk, mkfs.xfs, mount; /etc/fstab with UUID (device names can change); mount -a tests before reboot
+- LVM: PV, VG, LV; lvextend grows the volume, xfs_growfs grows the filesystem; XFS can't shrink
+- df shows filesystem usage; du shows what uses it
+- tar warning "removing leading /" is normal; list a backup (tar -tzf) and test the restore
